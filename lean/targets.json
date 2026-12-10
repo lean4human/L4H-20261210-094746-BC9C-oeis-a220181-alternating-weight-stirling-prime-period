@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-094746-BC9C-oeis-a220181-alternating-weight-stirling-prime-period",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 0$, define the OEIS A220181 sequence by\n$$\na(n)=\\sum_{k=0}^{n}(-1)^{n-k} k^n k!\\,\\left\\{{n\\atop k}\\right\\}.\n$$\nHere $\\left\\{{n\\atop k}\\right\\}$ is the Stirling number of the second kind, and $a(0)=1$.\n\nBala conjectured that for every prime $p$, the sequence $(a(n)\\bmod p)_{n\\ge 1}$ has period $p-1$. Equivalently, for every integer $n\\ge 1$,\n$$\na\\bigl(n+(p-1)\\bigr)\\equiv a(n)\\pmod{p}.\n$$",
+          "title": "Bala’s prime-modulus period conjecture for OEIS A220181",
+          "value": "For each prime $p$, the residues at indices $1,\\ldots,p-1$ determine every term at a positive index modulo $p$."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 0$，定义 OEIS A220181 数列\n$$\na(n)=\\sum_{k=0}^{n}(-1)^{n-k} k^n k!\\,\\left\\{{n\\atop k}\\right\\}.\n$$\n其中 $\\left\\{{n\\atop k}\\right\\}$ 为第二类斯特林数，且 $a(0)=1$。\n\nBala 猜想，对每个素数 $p$，数列 $(a(n)\\bmod p)_{n\\ge 1}$ 以 $p-1$ 为一个周期。也就是说，对每个整数 $n\\ge 1$，都有\n$$\na\\bigl(n+(p-1)\\bigr)\\equiv a(n)\\pmod{p}.\n$$",
+          "title": "Bala 关于 OEIS A220181 的素数模周期猜想",
+          "value": "对每个素数 $p$，下标 $1,\\ldots,p-1$ 处的余数就确定了整个正下标数列模 $p$ 的值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Bala"
+        ],
+        "locator": "OEIS A220181, COMMENTS, Peter Bala’s “Conjecture: Let p be prime” (1 June 2022). The signed Stirling sum is in FORMULA and the initial index is in OFFSET.",
+        "path": "README.md",
+        "prior_credit": "Peter Bala posed the conjecture on 1 June 2022. TrureTuring proves it for all primes and all positive indices in D5.S1.Recurrence.Periodic.AlternatingWeightStirlingPrimePeriod.bala_conjecture at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "54d72dd1d281deff7408c606b0b238825e37943e",
+        "sha256": "c945a55f49d97021b5f4796c15e401ffd1eb1771025ac6ce96379f9e6e879155"
+      },
+      "state": "preparing",
+      "target_digest": "85cd4acdc8b57ab11f09da101e9383f9868a1d02b2265a846b7448ac88200d42"
+    }
+  }
 }
