@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 0$, define the OEIS A220181 sequence by\n$$\na(n)=\\sum_{k=0}^{n}(-1)^{n-k} k^n k!\\,\\left\\{{n\\atop k}\\right\\}.\n$$\nHere $\\left\\{{n\\atop k}\\right\\}$ is the Stirling number of the second kind, and $a(0)=1$.",
+      "id": "sequence-definition",
+      "lean_fragment": "def oeisA220181 (n : ℕ) : ℤ :=\n  ∑ k ∈ range (n + 1), (-1) ^ (n - k) * (k : ℤ) ^ n * (k.factorial : ℤ) *\n    (Nat.stirlingSecond n k : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$p$ is prime and $n$ is an integer with $n\\ge 1$.",
+      "id": "prime-and-positive-index",
+      "lean_fragment": "  ∀ (p n : ℕ), p.Prime → 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Bala conjectured that for every prime $p$, the sequence $(a(n)\\bmod p)_{n\\ge 1}$ has period $p-1$. Equivalently, for every integer $n\\ge 1$,\n$$\na\\bigl(n+(p-1)\\bigr)\\equiv a(n)\\pmod{p}.\n$$",
+      "id": "period-congruence",
+      "lean_fragment": "    (oeisA220181 (n + (p - 1)) : ZMod p) = (oeisA220181 n : ZMod p)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5142ec74c7e458c97a3f25d93617b3abddd6117b",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement defines the integer sequence by its finite sum and compares the residues before and after the stated shift for all primes and positive indices.",
+      "credit": "Peter Bala posted the conjecture on 1 June 2022 in the sequence entry contributed by Paul D. Hanna. The Trureturing project later formalized a proof.",
+      "motivation": "For each prime modulus, the conjectured period would let the first block of positive-index residues determine the whole positive-index sequence.",
+      "statement": "For every integer $n\\ge 0$, define the OEIS A220181 sequence by\n$$\na(n)=\\sum_{k=0}^{n}(-1)^{n-k} k^n k!\\,\\left\\{{n\\atop k}\\right\\}.\n$$\nHere $\\left\\{{n\\atop k}\\right\\}$ is the Stirling number of the second kind, and $a(0)=1$.\n\nBala conjectured that for every prime $p$, the sequence $(a(n)\\bmod p)_{n\\ge 1}$ has period $p-1$. Equivalently, for every integer $n\\ge 1$,\n$$\na\\bigl(n+(p-1)\\bigr)\\equiv a(n)\\pmod{p}.\n$$",
+      "title": "Bala’s prime-modulus period conjecture for OEIS A220181"
+    },
+    "zh": {
+      "contribution": "形式化陈述用有限和定义整数数列，并对每个素数和每个正下标比较按指定步长移位前后的余数。",
+      "credit": "Peter Bala 于二零二二年六月一日在 Paul D. Hanna 提交的数列条目中提出猜想。Trureturing 项目随后给出了形式化证明。",
+      "motivation": "对于每个素数模数，这一周期性质使得首个周期内的余数足以确定整个正下标数列的余数。",
+      "statement": "对每个整数 $n\\ge 0$，定义 OEIS A220181 数列\n$$\na(n)=\\sum_{k=0}^{n}(-1)^{n-k} k^n k!\\,\\left\\{{n\\atop k}\\right\\}.\n$$\n其中 $\\left\\{{n\\atop k}\\right\\}$ 为第二类斯特林数，且 $a(0)=1$。\n\nBala 猜想，对每个素数 $p$，数列 $(a(n)\\bmod p)_{n\\ge 1}$ 以 $p-1$ 为一个周期。也就是说，对每个整数 $n\\ge 1$，都有\n$$\na\\bigl(n+(p-1)\\bigr)\\equiv a(n)\\pmod{p}.\n$$",
+      "title": "Bala 关于 OEIS A220181 的素数模周期猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-094746-BC9C-oeis-a220181-alternating-weight-stirling-prime-period",
+  "review_scope": {
+    "boundary_cases": "Zero is included in the sequence definition with value one. The congruence starts at one and includes modulus two with shift one.",
+    "correspondence": {
+      "conclusion": "The two integer sequence values at the original and shifted indices give equal elements of the ring of residues modulo the prime.",
+      "correspondence": "The frozen manuscript expands pure periodicity into its pointwise congruence. The Lean definition implements exactly that expansion using integer casts.",
+      "definitions": "The frozen integer sequence is the signed finite Stirling sum in the OEIS formula section and uses its offset of zero.",
+      "hypotheses": "The modulus is any prime and the assertion applies to every positive index, starting at one.",
+      "reviewer": "site-review-D51lKBaanOHIq5Cqtje4kwf5vZB51p0xh35TS12PojE",
+      "scope": "This is the full stated period claim for the signed sequence. The congruence supplies a period starting at index one, with least period outside the claim.",
+      "source_statement": "The dated OEIS comment states pure periodicity with the prime minus one as a period for the residue sequence starting at index one."
+    },
+    "dependencies": "The frozen target uses Mathlib for finite sums, Stirling numbers, factorials and residue rings. The A220181 formula and dated comment supply definition and scope.",
+    "domains": "Sequence arguments are natural numbers. The quantified modulus and index satisfy primality and positivity, and the computed sequence terms are integers.",
+    "nonvacuity": "Two is a prime and one is an admissible index. The allowed shift is positive and hence compares distinct indices.",
+    "preparer": "site-publication-5142ec74c7e458c97a3f25d93617b3abddd6117b",
+    "reviewer": "site-review-D51lKBaanOHIq5Cqtje4kwf5vZB51p0xh35TS12PojE",
+    "source_sha256": "c9540cc32b9379bb27f29ec939a28d77c90e017fb598712b13a76eb9b675a5ec",
+    "target_digest": "85cd4acdc8b57ab11f09da101e9383f9868a1d02b2265a846b7448ac88200d42"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "OEIS A220181, COMMENTS, Peter Bala’s “Conjecture: Let p be prime” (1 June 2022). The signed Stirling sum is in FORMULA and the initial index is in OFFSET.",
+    "path": "README.md",
+    "prior_credit": "Peter Bala posed the conjecture on 1 June 2022. Trureturing later gave a Lean proof for every prime modulus and every positive index.",
+    "revision": "5142ec74c7e458c97a3f25d93617b3abddd6117b",
+    "sha256": "c9540cc32b9379bb27f29ec939a28d77c90e017fb598712b13a76eb9b675a5ec"
+  },
+  "source_digest": "c9540cc32b9379bb27f29ec939a28d77c90e017fb598712b13a76eb9b675a5ec",
+  "sources": {
+    "README.md": {
+      "sha256": "c9540cc32b9379bb27f29ec939a28d77c90e017fb598712b13a76eb9b675a5ec"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset\n\n/-- The integer sequence given by the finite sum in OEIS A220181. -/\ndef oeisA220181 (n : ℕ) : ℤ :=\n  ∑ k ∈ range (n + 1), (-1) ^ (n - k) * (k : ℤ) ^ n * (k.factorial : ℤ) *\n    (Nat.stirlingSecond n k : ℤ)\n\n/-- Bala's period claim at every positive index. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (p n : ℕ), p.Prime → 1 ≤ n →\n    (oeisA220181 (n + (p - 1)) : ZMod p) = (oeisA220181 n : ZMod p)\n",
+    "state": "preparing",
+    "target_digest": "85cd4acdc8b57ab11f09da101e9383f9868a1d02b2265a846b7448ac88200d42"
+  },
+  "target_id": "proposition"
+}

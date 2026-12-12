@@ -24,6 +24,30 @@
           "value": "对每个素数模数，从下标一到该素数减一的余数决定所有正下标处的余数。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero is included in the sequence definition with value one. The congruence starts at one and includes modulus two with shift one.",
+        "correspondence": {
+          "conclusion": "The two integer sequence values at the original and shifted indices give equal elements of the ring of residues modulo the prime.",
+          "correspondence": "The frozen manuscript expands pure periodicity into its pointwise congruence. The Lean definition implements exactly that expansion using integer casts.",
+          "definitions": "The frozen integer sequence is the signed finite Stirling sum in the OEIS formula section and uses its offset of zero.",
+          "hypotheses": "The modulus is any prime and the assertion applies to every positive index, starting at one.",
+          "reviewer": "site-review-D51lKBaanOHIq5Cqtje4kwf5vZB51p0xh35TS12PojE",
+          "scope": "This is the full stated period claim for the signed sequence. The congruence supplies a period starting at index one, with least period outside the claim.",
+          "source_statement": "The dated OEIS comment states pure periodicity with the prime minus one as a period for the residue sequence starting at index one."
+        },
+        "dependencies": "The frozen target uses Mathlib for finite sums, Stirling numbers, factorials and residue rings. The A220181 formula and dated comment supply definition and scope.",
+        "domains": "Sequence arguments are natural numbers. The quantified modulus and index satisfy primality and positivity, and the computed sequence terms are integers.",
+        "evidence": {
+          "audit_sha256": "6c90963913af3ec552708b97b95deed70f6f063bd48841ce2b48479b59d9834f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "425933a2ef96f87089cb32d4ceb834617e2eafd015e0768b1c9f634c0bdf4986"
+        },
+        "nonvacuity": "Two is a prime and one is an admissible index. The allowed shift is positive and hence compares distinct indices.",
+        "preparer": "site-publication-5142ec74c7e458c97a3f25d93617b3abddd6117b",
+        "reviewer": "site-review-D51lKBaanOHIq5Cqtje4kwf5vZB51p0xh35TS12PojE",
+        "source_sha256": "c9540cc32b9379bb27f29ec939a28d77c90e017fb598712b13a76eb9b675a5ec",
+        "target_digest": "85cd4acdc8b57ab11f09da101e9383f9868a1d02b2265a846b7448ac88200d42"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "5142ec74c7e458c97a3f25d93617b3abddd6117b",
         "sha256": "c9540cc32b9379bb27f29ec939a28d77c90e017fb598712b13a76eb9b675a5ec"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "85cd4acdc8b57ab11f09da101e9383f9868a1d02b2265a846b7448ac88200d42"
     }
   }

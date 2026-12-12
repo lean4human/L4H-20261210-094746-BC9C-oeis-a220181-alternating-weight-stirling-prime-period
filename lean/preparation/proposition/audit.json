@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At index zero the range contains just zero. The zero power, the factorial of zero and the Stirling number at zero and zero each equal one.",
+      "clause": "sequence-definition",
+      "conclusion": "The range of size n plus one gives exactly the inclusive summation bounds from the OEIS formula, with all four factors in the integers.",
+      "definitions": "The sum uses the integer sign with exponent n minus k, the nth power of k, the factorial of k and the second-kind Stirling number.",
+      "dependencies": "The frozen definition uses Mathlib’s finite range, factorial and second-kind Stirling number along with integer multiplication and exponentiation.",
+      "hypotheses": "The summation index is bounded by the sequence index, so natural-number subtraction in the sign exponent agrees with integer subtraction throughout the sum.",
+      "nonvacuity": "The range is nonempty for every natural argument. The OEIS data start with one and the definition gives one at index zero.",
+      "quantifiers": "The sequence is defined at every nonnegative integer index, and each sum ranges over all integers from zero through that index.",
+      "scope_and_credit": "OEIS credits Paul D. Hanna for the sequence entry. The signed sum defines the sequence used in Peter Bala’s later conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first admissible index is one and the first admissible modulus is two. The index zero belongs to the definition of the sequence.",
+      "clause": "prime-and-positive-index",
+      "conclusion": "For each admissible pair the equality applies directly at that index, so periodicity begins with the first term of the positive-index sequence.",
+      "definitions": "Lean expresses primality with Nat.Prime. A natural index bounded below by one represents precisely the positive integer indices.",
+      "dependencies": "This domain uses the natural number order and Mathlib’s prime predicate. Both premises appear in the frozen proposition itself.",
+      "hypotheses": "The implication premises require a prime modulus and an index at least one, exactly the conditions of the dated OEIS comment.",
+      "nonvacuity": "The prime two and the index one satisfy both premises, so the target includes concrete admissible pairs as well as the full unbounded domain.",
+      "quantifiers": "Peter Bala’s comment quantifies over every prime and over every integer index from one onward. Lean universally binds both variables.",
+      "scope_and_credit": "The domain follows Peter Bala’s signed comment of 1 June 2022, and ranges over all primes, including two, and all positive indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For p equal to two the shift is one. At the first index the equation compares the first term with the term at index p.",
+      "clause": "period-congruence",
+      "conclusion": "The term at n plus the predecessor of p is congruent modulo p to the term at n, giving the stated period on the positive-index tail from its first term.",
+      "definitions": "Equality of the two integer casts in ZMod p is the congruence modulo p in the manuscript, using the signed sum on both sides.",
+      "dependencies": "The target compares integer casts with equality in Mathlib’s ZMod. Its sole sequence dependency is the frozen finite definition.",
+      "hypotheses": "Primality ensures the shift by the natural predecessor of p is positive, and the positive index bound applies at every comparison.",
+      "nonvacuity": "The assertion is an equality between terms at distinct indices because each allowed prime is at least two. The modulus-seven example is one instance.",
+      "quantifiers": "For every prime p and every index n at least one the displayed equation compares the same two terms as the universally quantified Lean equality.",
+      "scope_and_credit": "The scope is the period relation in Peter Bala’s A220181 comment. The later fixed Trureturing declaration proves this relation in the same direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "425933a2ef96f87089cb32d4ceb834617e2eafd015e0768b1c9f634c0bdf4986",
+  "repository": "lean4human/L4H-20261210-094746-BC9C-oeis-a220181-alternating-weight-stirling-prime-period",
+  "reviewer_operation": "site-review-D51lKBaanOHIq5Cqtje4kwf5vZB51p0xh35TS12PojE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OEIS formula and offset define the signed sequence and give its value at zero. The sole conjecture in the dated comments gives a prime modulus, a positive index and the shift by one less than the prime. The three anchored clauses account for the definition, the two hypotheses and the congruence for every admissible pair. The example modulo seven illustrates the same assertion, and the comparison entry A122399 has its own conjecture about a different sequence.",
+  "source_digest": "c9540cc32b9379bb27f29ec939a28d77c90e017fb598712b13a76eb9b675a5ec",
+  "target_id": "proposition"
+}
