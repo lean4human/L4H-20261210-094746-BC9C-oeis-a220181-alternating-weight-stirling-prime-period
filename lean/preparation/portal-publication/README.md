@@ -28,3 +28,34 @@ The portal freezes the statement below and registers the exact [Lean target](../
 ## Definitions and assumptions
 
     $p$ is prime and $n$ is an integer with $n\ge 1$.
+
+## Source attribution
+
+Authors: Peter Bala
+
+Location: OEIS A220181, COMMENTS, Peter Bala’s “Conjecture: Let p be prime” (1 June 2022). The signed Stirling sum is in FORMULA and the initial index is in OFFSET.
+
+Peter Bala posed the conjecture on 1 June 2022. Trureturing later gave a Lean proof for every prime modulus and every positive index.
+
+Previous manuscript commit: `54d72dd1d281deff7408c606b0b238825e37943e`
+
+## 中文题面
+
+对每个整数 $n\ge 0$，定义 OEIS A220181 数列
+$$
+a(n)=\sum_{k=0}^{n}(-1)^{n-k} k^n k!\,\left\{{n\atop k}\right\}.
+$$
+其中 $\left\{{n\atop k}\right\}$ 为第二类斯特林数，且 $a(0)=1$。
+
+Bala 猜想，对每个素数 $p$，数列 $(a(n)\bmod p)_{n\ge 1}$ 以 $p-1$ 为一个周期。也就是说，对每个整数 $n\ge 1$，都有
+$$
+a\bigl(n+(p-1)\bigr)\equiv a(n)\pmod{p}.
+$$
+
+## Mathematical value
+
+For each prime modulus, the residues from index one through one less than that prime determine the residues at every positive index.
+
+## 中文价值说明
+
+对每个素数模数，从下标一到该素数减一的余数决定所有正下标处的余数。
